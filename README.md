@@ -1,12 +1,3 @@
-## Historia del Proyecto y Colaboración del Equipo
-
-Este repositorio representa la evolución y consolidación técnica de **Centinela Traxion**, resultado del trabajo colaborativo de todo nuestro equipo:
-
-* **Fase Inicial y Arquitectura Base:** **Itzel Gómez** y **Sarai Celeste** diseñaron y desarrollaron los cimientos del proyecto, sentando las bases de la estructura, la lógica inicial y el flujo principal de la solución. Puedes consultar el repositorio original de esta primera etapa aquí: [centinela-traxion-becalos](https://github.com/saraiceleste/centinela-traxion-becalos).
-* **Integración de Base de Datos y Evolución:** Ante un reto técnico durante la configuración y conexión de la base de datos en el entorno inicial, **Pamela** tomó la iniciativa de descargar los archivos base del repositorio original y, a partir de ellos, crear este nuevo repositorio para continuar con su parte correspondiente, logrando una integración limpia, funcional y escalable de la base de datos con el proyecto.
-
-Cada integrante aportó de manera clave en distintas etapas para lograr este MVP funcional, demostrando trabajo en equipo, resolución proactiva de problemas y compromiso con el desarrollo de la plataforma.
-
 # Centinela Traxion
 
 Centinela es un MVP para prevenir incidencias en entregas.
@@ -36,7 +27,7 @@ El sistema centraliza la operación de una entrega y que nos permite:
 - Zustand
 - pnpm
 
-La interfaz se encuentra en `Frontend/`.
+La interfaz se encuentra en la carpeta `Frontend/`.
 
 ### Backend
 
@@ -72,19 +63,19 @@ FastAPI - rutas y reglas del sistema
 El frontend consulta la API, adapta las respuestas y las muestra en las pantallas.
 No usa una base de datos persistente en este MVP.
 
-## Repositorio del Frontend y capturas
+## Repositorio del Frontend y capturas de pantalla
 
-El Frontend se creó originalmente en otro repositorio, y luego se integro con el Backend en este nuevo repositorio.  
+El Frontend se creó originalmente en otro repositorio, y luego se integro con el Backend en uno nuevo.  
 
 
 **Repositorio de origen del Frontend:** https://github.com/saraiceleste/centinela-traxion-becalos
 
-### Capturas de pantalla de los Commits iniciales que se realizaron:
+### Capturas de pantalla:
 
+![Captura del repositorio inicial de Centinela Traxion](Frontend/public/img/traxion01.png)
 
+![Captura del repositorio inicial de Centinela Traxion](Frontend/public/img/traxion02.png)
 
-
-`![Torre de control](ruta/a/la/captura.png)`.
 
 
 
@@ -93,12 +84,36 @@ El Frontend se creó originalmente en otro repositorio, y luego se integro con e
 
 | Vista | Captura |
 |---|---|
-| Torre de control | *(adjuntar captura aquí)* |
-| Coordinador | *(adjuntar captura aquí)* |
-| WhatsApp | *(adjuntar captura aquí)* |
-| Soporte | *(adjuntar captura aquí)* |
+| Torre de control | *![Captura del repositorio inicial de Centinela Traxion](Frontend/public/img/traxion03.png)* |
+| Coordinador |  *![Captura del repositorio inicial de Centinela Traxion](Frontend/public/img/traxion04.png)* |
+| WhatsApp |  *![Captura del repositorio inicial de Centinela Traxion](Frontend/public/img/traxion05.png)* |
+| Soporte |  *![Captura del repositorio inicial de Centinela Traxion](Frontend/public/img/traxion06.png)* |
 
-## Requisitos
+
+
+
+## Colaboración del Equipo
+
+### Integrantes:
+
+#### *Rosario Itzel Gómez Rodríguez - Frontend*
+#### *Sarai Celeste Virgen Montes  - Frontend*
+#### *Pamela Michelle Alba López - Backend*
+
+**Centinela Traxion** es el resultado del trabajo colaborativo del equipo. Este repositorio reúne la base del proyecto y su desarrollo posterior como un MVP funcional.
+
+- **Diseño inicial y arquitectura del frontend:** **Itzel Gómez** y **Sarai Celeste** desarrollaron y diseñaron la propuesta inicial, la estructura, la lógica y los flujos principales para la plataforma. El trabajo de esa etapa se puede consultar en el [repositorio inicial centinela-traxion-becalos](https://github.com/saraiceleste/centinela-traxion-becalos).
+- **Backend y consolidación técnica:** A partir de los archivos base del repositorio inicial, **Pamela Alba** creó este nuevo repositorio para continuar el desarrollo e integrar los servicios del backend con la aplicación. El backend, está construido con FastAPI, ofrece endpoints para consultar envíos, calcular niveles de riesgo, coordinar repartidores, ejecutar acciones operativas y gestionar mensajes y casos de soporte.
+- **Interfaz y operación:** El frontend, desarrollado con Next.js, presenta la información del backend en la torre de control y en los apartados de Coordinador, WhatsApp y Soporte. Permite consultar envíos y su contexto, así como interactuar con los flujos disponibles en el MVP.
+
+Actualmente, el backend utiliza datos simulados y mantiene el estado en memoria; todavía no cuenta con una base de datos persistente. Cada integrante contribuyó desde su área para resolver los retos del desarrollo y llevar la plataforma a una versión integrada y funcional.
+
+
+
+
+
+
+## Requisitos para su uso
 
 - Windows 10 u 11
 - Python 3.11 o posterior
