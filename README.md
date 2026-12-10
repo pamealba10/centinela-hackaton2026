@@ -16,7 +16,7 @@ El sistema centraliza la operación de una entrega y permite:
 - Abrir casos de soporte y resolver disputas.
 - Ejecutar acciones automáticas y registrar incidentes evitados.
 
-## Tecnologías usadas
+## Tecnologías usadas en el proyecto
 
 ### Frontend
 
