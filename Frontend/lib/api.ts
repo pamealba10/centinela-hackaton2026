@@ -1,9 +1,11 @@
 import type { AccionSugerida, Envio, EventoRastreo, NivelRiesgo } from '@/types'
 
+const localApiUrl = 'http://127.0.0.1:8000'
+const productionApiUrl = 'https://centinela-hackapi.onrender.com'
+
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ??
-  process.env.API_URL ??
-  'http://127.0.0.1:8000'
+  (process.env.NODE_ENV === 'production' ? productionApiUrl : localApiUrl)
 
 export interface CoordinatorStop {
   id: string
