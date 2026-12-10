@@ -1,0 +1,4 @@
+[
+  { "id": "zona-sur", "nombre": "Sur", "ciudad": "Ciudad de México", "nivelCongestion": "medio" },
+  { "id": "zona-centro", "nombre": "Centro", "ciudad": "Ciudad de México", "nivelCongestion": "alto" }
+]

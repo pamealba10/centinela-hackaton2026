@@ -1,0 +1,36 @@
+[
+  {
+    "id": "CNT-001",
+    "origin": "CDMX",
+    "destination": "Monterrey",
+    "status": "en_transito",
+    "cargo_type": "general",
+    "temperature": null,
+    "metadata": {
+      "route_risk": "medium"
+    }
+  },
+  {
+    "id": "CNT-002",
+    "origin": "Guadalajara",
+    "destination": "Merida",
+    "status": "detenido",
+    "cargo_type": "farmaceutico",
+    "temperature": 11.2,
+    "metadata": {
+      "route_risk": "high",
+      "security_alert": true
+    }
+  },
+  {
+    "id": "CNT-003",
+    "origin": "Puebla",
+    "destination": "Queretaro",
+    "status": "en_revision",
+    "cargo_type": "perecedero",
+    "temperature": 6.4,
+    "metadata": {
+      "route_risk": "low"
+    }
+  }
+]

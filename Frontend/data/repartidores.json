@@ -1,0 +1,5 @@
+[
+  { "id": "rep-01", "nombre": "Diego Hernández", "telefono": "+52 55 0000 1001", "zonaId": "zona-sur", "disponibilidad": "en_ruta" },
+  { "id": "rep-02", "nombre": "Lucía Pérez", "telefono": "+52 55 0000 1002", "zonaId": "zona-centro", "disponibilidad": "en_ruta" },
+  { "id": "rep-03", "nombre": "Jorge Castillo", "telefono": "+52 55 0000 1003", "zonaId": "zona-sur", "disponibilidad": "disponible" }
+]

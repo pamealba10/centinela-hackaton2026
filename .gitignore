@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+backend/.env
+
+# Node
+node_modules/
+dist/
+.next/
+out/
+
