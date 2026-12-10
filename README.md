@@ -1,3 +1,12 @@
+## Historia del Proyecto y Colaboración del Equipo
+
+Este repositorio representa la evolución y consolidación técnica de **Centinela Traxion**, resultado del trabajo colaborativo de todo nuestro equipo:
+
+* **Fase Inicial y Arquitectura Base:** **Itzel Gómez** y **Sarai Celeste** diseñaron y desarrollaron los cimientos del proyecto, sentando las bases de la estructura, la lógica inicial y el flujo principal de la solución. Puedes consultar el repositorio original de esta primera etapa aquí: [centinela-traxion-becalos](https://github.com/saraiceleste/centinela-traxion-becalos).
+* **Integración de Base de Datos y Evolución:** Ante un reto técnico durante la configuración y conexión de la base de datos en el entorno inicial, **Pamela** tomó la iniciativa de descargar los archivos base del repositorio original y, a partir de ellos, crear este nuevo repositorio para continuar con su parte correspondiente, logrando una integración limpia, funcional y escalable de la base de datos con el proyecto.
+
+Cada integrante aportó de manera clave en distintas etapas para lograr este MVP funcional, demostrando trabajo en equipo, resolución proactiva de problemas y compromiso con el desarrollo de la plataforma.
+
 # Centinela Traxion
 
 Centinela es un MVP para prevenir incidencias en entregas.
