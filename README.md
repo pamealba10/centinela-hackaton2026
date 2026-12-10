@@ -6,7 +6,7 @@ genera mensajes y simula la operación logística.
 
 ## Qué resuelve
 
-El sistema centraliza la operación de una entrega y permite:
+El sistema centraliza la operación de una entrega y que nos permite:
 
 - Detectar paquetes estancados o con una ETA comprometida.
 - Priorizar envíos por nivel de riesgo.
