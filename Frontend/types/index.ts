@@ -53,12 +53,15 @@ export interface AccionSugerida {
   descripcion: string
   prioridad: NivelRiesgo
   canal: 'llamada' | 'whatsapp' | 'coordinador'
+  estado?: string
 }
 
 /** Información consolidada de una entrega de última milla. */
 export interface Envio {
   id: string
   destinatario: string
+  vendedor?: string
+  telefonoDestinatario?: string
   direccion: string
   zonaId: string
   repartidorId: string

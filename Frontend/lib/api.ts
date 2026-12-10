@@ -69,6 +69,13 @@ export interface SupportCase {
   recipient_name: string
   seller: string
   signals: string[]
+  notes: SupportNote[]
+}
+
+export interface SupportNote {
+  author: string
+  text: string
+  created_at: string
 }
 
 interface ShipmentRow {
@@ -89,6 +96,7 @@ interface ShipmentDetail {
     id: string
     seller: string
     recipient_name: string
+    recipient_phone: string
     address: string
     zone_id: string
     lat: number
@@ -115,6 +123,7 @@ interface ShipmentDetail {
     label: string
     description: string
     actor: string
+    status: string
   }>
 }
 
@@ -189,11 +198,14 @@ export async function getShipment(id: string): Promise<Envio | null> {
       descripcion: action.description,
       prioridad: detail.risk.level,
       canal: action.actor === 'coordinador' ? 'coordinador' : 'whatsapp',
+      estado: action.status,
     }))
 
     return {
       id: detail.shipment.id,
       destinatario: detail.shipment.recipient_name,
+      vendedor: detail.shipment.seller,
+      telefonoDestinatario: detail.shipment.recipient_phone,
       direccion: detail.shipment.address,
       zonaId: detail.shipment.zone_id,
       repartidorId: detail.shipment.courier_id ?? '',
@@ -257,10 +269,27 @@ export async function executeShipmentAction(shipmentId: string, action: string) 
 }
 
 export async function getShipmentMessages(shipmentId: string): Promise<ApiMessage[]> {
+  try {
+    const response = await fetch(`${API_URL}/shipments/${encodeURIComponent(shipmentId)}/messages`, {
+      cache: 'no-store',
+    })
+    if (!response.ok) return []
+    return response.json()
+  } catch {
+    return []
+  }
+}
+
+export async function sendShipmentMessage(shipmentId: string, text: string): Promise<ApiMessage> {
   const response = await fetch(`${API_URL}/shipments/${encodeURIComponent(shipmentId)}/messages`, {
-    cache: 'no-store',
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
   })
-  if (!response.ok) return []
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'No se pudo enviar el mensaje.' }))
+    throw new Error(error.detail ?? 'No se pudo enviar el mensaje.')
+  }
   return response.json()
 }
 
@@ -277,11 +306,45 @@ export async function replyToShipment(shipmentId: string, option: string) {
   return response.json()
 }
 
-export async function getSupportQueue(): Promise<SupportCase[]> {
+export async function getSupportQueue(): Promise<SupportCase[] | null> {
   try {
     const response = await fetch(`${API_URL}/support/queue`, { cache: 'no-store' })
-    return response.ok ? await response.json() : []
+    return response.ok ? await response.json() : null
   } catch {
-    return []
+    return null
+  }
+}
+
+export async function createSupportCase(shipmentId: string): Promise<void> {
+  const response = await fetch(`${API_URL}/support/cases/${encodeURIComponent(shipmentId)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({}),
+  })
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'No se pudo abrir el expediente.' }))
+    throw new Error(error.detail ?? 'No se pudo abrir el expediente.')
+  }
+}
+
+export async function addSupportNote(shipmentId: string, text: string): Promise<void> {
+  const response = await fetch(`${API_URL}/support/cases/${encodeURIComponent(shipmentId)}/notes`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  })
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'No se pudo guardar la nota.' }))
+    throw new Error(error.detail ?? 'No se pudo guardar la nota.')
+  }
+}
+
+export async function resolveSupportCase(shipmentId: string): Promise<void> {
+  const response = await fetch(`${API_URL}/support/cases/${encodeURIComponent(shipmentId)}/resolve`, {
+    method: 'POST',
+  })
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ detail: 'No se pudo resolver el expediente.' }))
+    throw new Error(error.detail ?? 'No se pudo resolver el expediente.')
   }
 }

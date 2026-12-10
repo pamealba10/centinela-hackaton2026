@@ -70,6 +70,12 @@ class Message(BaseModel):
     resolved: bool = False    # True cuando el destinatario ya respondió a los botones
 
 
+class SupportNote(BaseModel):
+    author: str
+    text: str
+    created_at: datetime
+
+
 class SupportCase(BaseModel):
     id: str
     shipment_id: str
@@ -78,3 +84,4 @@ class SupportCase(BaseModel):
     summary_source: str = "template"
     status: str = "abierto"   # abierto | disputa | resuelto
     created_at: datetime
+    notes: list[SupportNote] = Field(default_factory=list)

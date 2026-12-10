@@ -63,6 +63,32 @@ FastAPI - rutas y reglas del sistema
 El frontend consulta la API, adapta las respuestas y las muestra en las pantallas.
 No usa una base de datos persistente en este MVP.
 
+## Repositorio del Frontend y capturas
+
+El Frontend se creó originalmente en otro repositorio, y luego se integro con el Backend en este nuevo repositorio.  
+
+
+**Repositorio de origen del Frontend:** https://github.com/saraiceleste/centinela-traxion-becalos
+
+### Capturas de pantalla de los Commits iniciales que se realizaron:
+
+
+
+
+`![Torre de control](ruta/a/la/captura.png)`.
+
+
+
+
+
+
+| Vista | Captura |
+|---|---|
+| Torre de control | *(adjuntar captura aquí)* |
+| Coordinador | *(adjuntar captura aquí)* |
+| WhatsApp | *(adjuntar captura aquí)* |
+| Soporte | *(adjuntar captura aquí)* |
+
 ## Requisitos
 
 - Windows 10 u 11

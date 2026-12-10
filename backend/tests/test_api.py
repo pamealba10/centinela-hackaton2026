@@ -67,6 +67,39 @@ def test_respuesta_con_opcion_invalida():
     assert r.status_code == 422
 
 
+def test_envio_de_mensaje_personalizado_se_guarda_en_conversacion():
+    response = client.post(
+        "/shipments/RP-1001/messages",
+        json={"text": "Hola, confirmamos el seguimiento de tu envío."},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["direction"] == "out"
+    assert response.json()["party"] == "recipient"
+    assert response.json()["text"] == "Hola, confirmamos el seguimiento de tu envío."
+    assert client.get("/shipments/RP-1001/messages").json()[0]["text"] == response.json()["text"]
+    assert client.post("/shipments/RP-1001/messages", json={"text": "   "}).status_code == 422
+
+
+def test_soporte_crea_expediente_agrega_nota_y_resuelve():
+    created = client.post("/support/cases/RP-1001", json={})
+    assert created.status_code == 200
+    assert created.json()["status"] == "abierto"
+
+    note = client.post(
+        "/support/cases/RP-1001/notes",
+        json={"text": "Se confirmó el seguimiento con el coordinador."},
+    )
+    assert note.status_code == 200
+    assert note.json()["author"] == "Agente de soporte"
+    assert client.get("/support/queue").json()[0]["notes"][0]["text"] == note.json()["text"]
+
+    resolved = client.post("/support/cases/RP-1001/resolve")
+    assert resolved.json()["status"] == "resuelto"
+    assert client.get("/support/queue").json()[0]["status"] == "resuelto"
+    assert client.post("/support/cases/RP-1001", json={}).status_code == 409
+
+
 def test_automatizacion_corre_acciones_auto_en_riesgo_alto():
     r = client.post("/automation/run").json()
     assert r["executed"] > 0
