@@ -24,9 +24,9 @@
 
 
 ## Prompt 3 — Creación y conexión del Backend
-**Prompt:** "Hola quiero crear un proyecto, para la parte del backend quiero usar python y un modelo de ia, el proyecto debe de resolver la problematica que existe dentro de una empresa respecto a clientes en riesgo en donde se diseñe la solucion que pueda detectar señales tempranas y sugiera acciones preventivas. Para la parte del backend, me puedes decir por donde debo de empezar.
+**Prompt:** "Crear un proyecto, para la parte del backend quiero usar python y un modelo de ia, el proyecto debe de resolver la problematica que existe dentro de una empresa respecto a clientes en riesgo en donde se diseñe la solucion que pueda detectar señales tempranas y sugiera acciones preventivas. Para la parte del backend, me puedes decir por donde debo de empezar.
 
-**Qué devolvió:** La estructura en forma de un diagrama con los diferentes archivos que se usarian en la carpeta de backend, cada archivo con código en python especificando la funcionalidad. Asi como diferentes opciones para el funcionamiento de los endpoints y poder conectaar el front con el back.
+**Qué devolvió:** La estructura en forma de un diagrama con los diferentes archivos que se usarian en la carpeta de backend, cada archivo con código en python especificando la funcionalidad. Asi como diferentes opciones para el funcionamiento de los endpoints y poder conectar el front con el back.
 
 **Qué rechazamos:** que la IA tomaara la decicion de que herramientas usar, asi como hacer las conexiones de forma automatica, se utilizó vercel para desplegar el frontend y para el servidor de backend se utilizó la herramienta de render, las dos fueron configuradas manualmente, ajustando cada una para que hubiera una conexión exitosa.
 
